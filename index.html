@@ -52,24 +52,40 @@ ul.tips{padding-left:18px;margin:6px 0 0}
 .stg{border-radius:14px;padding:14px;color:#fff}
 .stg b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem}
 .stg span{font-size:.84rem;opacity:.95}
-/* chat */
-#fab{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;border:0;background:var(--orange);color:#fff;font-size:1.6rem;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.3);z-index:20}
+
+/* --- CHAT ENHANCED --- */
+#fab{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;border:0;background:var(--orange);color:#fff;font-size:1.6rem;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.3);z-index:20;transition:transform .2s}
+#fab:hover{transform:scale(1.06)}
 #dot{position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:50%;background:#e23b3b;border:2px solid #fff}
-#chat{position:fixed;right:18px;bottom:90px;width:min(380px,calc(100vw - 24px));height:min(540px,calc(100vh - 120px));background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;z-index:20}
+#chat{position:fixed;right:18px;bottom:90px;width:min(400px,calc(100vw - 24px));height:min(570px,calc(100vh - 110px));background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;z-index:20}
 .ch{background:var(--forest);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-.ch b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem}.ch small{display:block;color:#a9d3b6}
-.ch button{background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
+.ch b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem}
+.ch small{display:block;color:#a9d3b6;font-size:.8rem}
+.ch-actions{display:flex;align-items:center;gap:6px}
+.ch-actions button{background:rgba(255,255,255,.1);border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.ch-actions button:hover{background:rgba(255,255,255,.22)}
 #log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.m{max-width:84%;padding:9px 13px;border-radius:16px;font-size:.93rem;white-space:pre-line}
+.m{max-width:85%;padding:10px 14px;border-radius:16px;font-size:.92rem;white-space:pre-line;position:relative;word-wrap:break-word}
 .m.bot{background:var(--bg);border-bottom-left-radius:4px;align-self:flex-start}
 .m.me{background:var(--forest2);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px}
-.chip{flex:none;font:inherit;font-size:.82rem;padding:6px 12px;border-radius:99px;border:1.5px solid var(--forest2);background:transparent;color:var(--text);cursor:pointer}
-@media (prefers-color-scheme:dark){.chip{border-color:#4a8d73}}
-.cf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
-.cf input{flex:1;font:inherit;padding:10px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--text)}
-.cf button{border:0;border-radius:99px;background:var(--orange);color:#fff;font-weight:700;padding:0 18px;cursor:pointer;font:inherit;font-weight:700}
-.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.m img.chat-img{display:block;max-width:100%;max-height:170px;border-radius:10px;margin-bottom:6px;object-fit:cover}
+.m .ts{display:block;font-size:.7rem;opacity:.65;margin-top:4px;text-align:right}
+.m.bot .ts{text-align:left}
+.chat-badge{display:inline-block;padding:2px 10px;border-radius:99px;color:#fff;font-weight:700;font-size:.78rem;margin-bottom:4px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 12px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:inherit;font-size:.8rem;padding:6px 12px;border-radius:99px;border:1.5px solid var(--forest2);background:transparent;color:var(--text);cursor:pointer;transition:all .15s}
+.chip:hover{background:var(--forest2);color:#fff}
+@media (prefers-color-scheme:dark){.chip{border-color:#4a8d73}.chip:hover{background:#4a8d73;color:#0d1f17}}
+.cf{display:flex;align-items:center;gap:6px;padding:10px 12px;border-top:1px solid var(--line);background:var(--card)}
+.icon-btn{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.icon-btn:hover{border-color:var(--orange);color:var(--orange)}
+.icon-btn.recording{background:#e23b3b;border-color:#e23b3b;color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(226,59,59,.5)}70%{box-shadow:0 0 0 8px rgba(226,59,59,0)}100%{box-shadow:0 0 0 0 rgba(226,59,59,0)}}
+.cf input[type=text]{flex:1;min-width:0;font:inherit;font-size:.92rem;padding:9px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--text)}
+.cf input[type=text]:focus{outline:none;border-color:var(--forest2)}
+.cf button[type=submit]{border:0;border-radius:99px;background:var(--orange);color:#fff;font:inherit;font-size:.9rem;font-weight:700;padding:9px 16px;cursor:pointer}
+.typing{display:inline-flex;gap:4px;padding:4px 2px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes b{50%{transform:translateY(-5px)}}
 @media (max-width:760px){.hero-in,.grid{grid-template-columns:1fr}.papaya{max-width:240px;order:-1}.stages{grid-template-columns:1fr 1fr}.nav a{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -139,10 +155,25 @@ ul.tips{padding-left:18px;margin:6px 0 0}
 
 <button id="fab" aria-label="Buka chat">💬<span id="dot" class="hidden"></span></button>
 <section id="chat" class="hidden" aria-label="Chat pepaya">
-  <div class="ch"><div><b>Asisten Pepaya</b><small>Tanya apa saja soal pepaya</small></div><button id="closeChat" aria-label="Tutup chat">✕</button></div>
+  <div class="ch">
+    <div>
+      <b>Asisten Pepaya</b>
+      <small>Online • Siap cek foto & jawab</small>
+    </div>
+    <div class="ch-actions">
+      <button id="clearChat" title="Hapus riwayat chat" aria-label="Hapus riwayat chat">🗑️</button>
+      <button id="closeChat" title="Tutup chat" aria-label="Tutup chat">✕</button>
+    </div>
+  </div>
   <div id="log"></div>
   <div class="chips" id="chips"></div>
-  <form class="cf" id="cf"><input id="msg" placeholder="Tulis pertanyaan…" autocomplete="off" aria-label="Pesan"><button>Kirim</button></form>
+  <form class="cf" id="cf">
+    <input type="file" id="chatFile" accept="image/*">
+    <button type="button" class="icon-btn" id="chatImgBtn" title="Kirim foto pepaya di chat" aria-label="Kirim foto">📷</button>
+    <button type="button" class="icon-btn" id="micBtn" title="Tanya pakai suara" aria-label="Tanya pakai suara">🎤</button>
+    <input type="text" id="msg" placeholder="Tulis atau kirim foto…" autocomplete="off" aria-label="Pesan">
+    <button type="submit">Kirim</button>
+  </form>
 </section>
 
 <script>
@@ -172,12 +203,13 @@ function analyze(img){
   if(n<w*h*.05)return null;return{g:g/n,y:y/n,o:o/n,b:b/n}
 }
 const ST={
- mentah:{n:'Mentah',c:'var(--g)',d:'Kulit masih didominasi warna hijau, buah belum matang.',t:['Tunggu 5–7 hari di suhu ruang sampai menguning.','Cocok untuk sayur atau rujak pepaya muda.']},
- mengkal:{n:'Setengah matang (mengkal)',c:'#b8900f',d:'Warna kulit bercampur hijau dan kuning, buah sedang matang.',t:['Diamkan 2–3 hari sampai oranye merata.','Bungkus kertas koran agar lebih cepat matang.']},
- matang:{n:'Matang',c:'#d8620d',d:'Kulit kuning-oranye merata, buah siap dimakan.',t:['Waktu terbaik untuk dimakan.','Simpan di kulkas agar tahan 2–3 hari.']},
- lewat:{n:'Terlalu matang',c:'var(--b)',d:'Banyak warna oranye gelap atau cokelat, buah kemungkinan sangat lunak.',t:['Segera makan atau jadikan jus dan smoothie.','Buang jika berbau asam atau terlalu berair.']}
+ mentah:{n:'Mentah',c:'var(--g)',d:'Kulit masih didominasi warna hijau, buah belum matang.',t:['Tunggu 5–7 hari di suhu ruang sampai menguning.','Cocok untuk sayur atau rujak pepaya muda.'],chips:['Ide resep pepaya mentah','Cara mematangkan cepat','Cara menyimpan']},
+ mengkal:{n:'Setengah matang (mengkal)',c:'#b8900f',d:'Warna kulit bercampur hijau dan kuning, buah sedang matang.',t:['Diamkan 2–3 hari sampai oranye merata.','Bungkus kertas koran agar lebih cepat matang.'],chips:['Cara mematangkan cepat','Ide resep mengkal','Cara menyimpan']},
+ matang:{n:'Matang',c:'#d8620d',d:'Kulit kuning-oranye merata, buah siap dimakan.',t:['Waktu terbaik untuk dimakan.','Simpan di kulkas agar tahan 2–3 hari.'],chips:['Cara simpan di kulkas','Ide olahan pepaya matang','Manfaat & kalori']},
+ lewat:{n:'Terlalu matang',c:'var(--b)',d:'Banyak warna oranye gelap atau cokelat, buah kemungkinan sangat lunak.',t:['Segera makan atau jadikan jus dan smoothie.','Buang jika berbau asam atau terlalu berair.'],chips:['Ide smoothie & jus','Ciri pepaya busuk','Manfaat pepaya']}
 };
 const cls=r=>r.b>=.3?'lewat':r.g>=.6?'mentah':(r.g>=.2||r.y>=.35)?'mengkal':'matang';
+
 $('detectBtn').addEventListener('click',()=>{
   if(!source)return;const r=analyze(source);$('empty').classList.add('hidden');$('result').classList.remove('hidden');
   if(!r){$('tag').style.background='var(--muted)';$('tag').textContent='Gagal';$('title').textContent='Buah tidak terdeteksi';$('desc').textContent='Warna buah kurang terlihat. Foto lebih dekat dengan cahaya lebih terang.';$('bars').innerHTML='';$('tips').innerHTML='';return}
@@ -187,60 +219,225 @@ $('detectBtn').addEventListener('click',()=>{
   $('bars').innerHTML=[['Hijau',r.g,'var(--g)'],['Kuning',r.y,'var(--y)'],['Oranye',r.o,'var(--o)'],['Cokelat',r.b,'var(--b)']].map(([l,v,c])=>`<div class="bar"><b>${l}</b><div class="track"><div class="fill" style="background:${c}" data-w="${Math.round(v*100)}"></div></div><i>${Math.round(v*100)}%</i></div>`).join('');
   requestAnimationFrame(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'));
   $('tips').innerHTML=s.t.map(t=>`<li>${t}</li>`).join('');
-  botSay('Hasil deteksi terbaru: pepaya kamu '+s.n.toLowerCase()+'. Mau saran penyimpanan atau resep yang cocok?',true);
+  botSay('Hasil deteksi terbaru: pepaya kamu **'+s.n.toLowerCase()+'**. Mau saran penyimpanan atau resep yang cocok?',null,s.chips);
   if($('chat').classList.contains('hidden'))$('dot').classList.remove('hidden');
   $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 
-/* ---------- Chat ---------- */
+/* ---------- Chat Upgraded ---------- */
 const KB=[
- {k:['ciri','tanda','sudah matang','tanda matang'],a:'Ciri pepaya matang:\n• Kulit kuning-oranye merata\n• Aroma manis harum di pangkal buah\n• Agak lunak saat ditekan lembut\n• Tidak ada getah menetes saat tangkai dipetik'},
- {k:['mematangkan','matangkan','karbit','mengkal','cepat matang'],a:'Agar pepaya cepat matang:\n• Bungkus dengan kertas koran dan simpan di tempat hangat\n• Taruh bersama pisang atau apel matang dalam kantong kertas\n• Biasanya matang dalam 2–4 hari\nHindari karbit sembarangan, lebih aman matang alami.'},
- {k:['simpan','menyimpan','awet','tahan','kulkas','penyimpanan'],a:'Penyimpanan:\n• Belum matang: suhu ruang, jauh dari sinar matahari langsung\n• Sudah matang: kulkas, tahan sekitar 3–5 hari\n• Sudah dipotong: wadah tertutup di kulkas, habiskan dalam 2 hari'},
- {k:['gizi','manfaat','nutrisi','vitamin','sehat','khasiat'],a:'Pepaya kaya vitamin C, vitamin A, serat, dan enzim papain yang membantu pencernaan. Rendah kalori dan cocok sebagai camilan sehat.'},
- {k:['kalori','diet','kurus','berat badan'],a:'Sekitar 40–45 kkal per 100 gram pepaya matang. Berserat dan mengenyangkan, jadi cocok untuk camilan saat diet. Tetap seimbangkan dengan menu lain ya.'},
- {k:['resep','olah','masak','jus','rujak','sayur','smoothie','olahan'],a:'Ide olahan:\n• Matang: jus, salad buah, es pepaya, puding\n• Mengkal: manisan atau selai\n• Mentah: sayur pepaya muda, lalapan, acar, rujak\n• Terlalu matang: smoothie atau campuran kue'},
- {k:['pilih','memilih','beli','pasar','belanja'],a:'Tips memilih pepaya:\n• Pilih yang bentuknya utuh, tanpa bercak hitam besar atau retak\n• Kulit sudah mulai kuning jika ingin dimakan 1–2 hari lagi\n• Pilih yang berat untuk ukurannya, biasanya lebih berair\n• Cium aroma di pangkal buah'},
- {k:['getah','biji','racun','beracun','aman'],a:'Getah pepaya mentah bisa menyebabkan gatal pada kulit sensitif, jadi cuci tangan setelah memegangnya. Biji pepaya dapat dimakan dalam jumlah kecil (rasanya pedas seperti lada), tapi tidak perlu dikonsumsi banyak.'},
- {k:['hamil','bumil','menyusui'],a:'Pepaya matang umumnya aman dalam porsi wajar, tetapi pepaya mentah atau setengah matang sebaiknya dihindari saat hamil karena kandungan getahnya. Untuk kepastian, konsultasikan ke dokter atau bidan.'},
- {k:['diabetes','gula','kencing manis'],a:'Pepaya punya indeks glikemik sedang. Penderita diabetes biasanya boleh makan dalam porsi kecil, misalnya 1 potong sedang, tetapi sebaiknya konsultasi ke dokter atau ahli gizi.'},
- {k:['jenis','varietas','california','bangkok','thailand','jawa','calina'],a:'Jenis populer di Indonesia: pepaya California (Calina) berukuran kecil dan manis, pepaya Bangkok berukuran besar dan teksturnya agak padat, dan pepaya Jawa yang lazim dipakai sebagai sayur saat muda.'},
- {k:['potong','kupas','makan','membelah'],a:'Cara memotong: belah dua memanjang, keluarkan biji dengan sendok, lalu kerok daging buah atau iris dan kupas kulitnya. Peras sedikit jeruk nipis agar rasanya lebih segar.'},
- {k:['pencernaan','sembelit','bab','papain','lambung','perut'],a:'Enzim papain dan serat pepaya membantu melancarkan pencernaan dan meredakan sembelit. Makan 1 porsi pepaya matang beserta cukup minum air putih. Bila keluhan berlanjut, periksa ke dokter.'},
- {k:['cara pakai','website','aplikasi','fitur','akurat','akurasi'],a:'Cara pakai: unggah foto pepaya atau ambil dari kamera, lalu klik Deteksi sekarang. Website membaca proporsi warna hijau, kuning, oranye, dan cokelat pada kulit buah. Hasilnya perkiraan dan paling akurat pada foto yang terang dengan latar polos.'},
+ {k:['ciri','tanda','sudah matang','tanda matang'],a:'Ciri pepaya matang:\n• Kulit kuning-oranye merata\n• Aroma manis harum di pangkal buah\n• Agak lunak saat ditekan lembut\n• Tidak ada getah menetes saat tangkai dipetik',chips:['Tips memilih','Cara menyimpan','Ide resep']},
+ {k:['busuk','basi','rusak','berjamur'],a:'Ciri pepaya sudah tidak layak makan:\n• Muncul bau asam menyengat atau fermentasi\n• Kulit berjamur putih/hitam atau berlendir\n• Daging buah sangat lembek dan berair keruh',chips:['Cara menyimpan','Tips memilih']},
+ {k:['mematangkan','matangkan','karbit','mengkal','cepat matang'],a:'Agar pepaya cepat matang:\n• Bungkus dengan kertas koran dan simpan di tempat hangat\n• Taruh bersama pisang atau apel matang dalam kantong kertas\n• Biasanya matang dalam 2–4 hari\nHindari karbit sembarangan, lebih aman matang alami.',chips:['Ciri pepaya matang','Cara menyimpan']},
+ {k:['simpan','menyimpan','awet','tahan','kulkas','penyimpanan'],a:'Penyimpanan pepaya:\n• Belum matang: suhu ruang, jauh dari sinar matahari langsung\n• Sudah matang: kulkas, tahan sekitar 3–5 hari\n• Sudah dipotong: wadah tertutup di kulkas, habiskan dalam 2 hari',chips:['Ide resep','Manfaat & kalori']},
+ {k:['gizi','manfaat','nutrisi','vitamin','sehat','khasiat'],a:'Pepaya kaya vitamin C, vitamin A, serat, dan enzim papain yang membantu pencernaan. Rendah kalori dan cocok sebagai camilan sehat.',chips:['Kalori untuk diet','Manfaat pencernaan','Ide resep']},
+ {k:['kalori','diet','kurus','berat badan'],a:'Sekitar 40–45 kkal per 100 gram pepaya matang. Berserat dan mengenyangkan, jadi cocok untuk camilan saat diet. Tetap seimbangkan dengan menu lain ya.',chips:['Manfaat pepaya','Ide olahan pepaya matang']},
+ {k:['resep','olah','masak','jus','rujak','sayur','smoothie','olahan'],a:'Ide olahan sesuai kematangan:\n• Matang: jus, salad buah, es pepaya, puding\n• Mengkal: manisan atau selai\n• Mentah: sayur pepaya muda, lalapan, acar, rujak\n• Terlalu matang: smoothie atau campuran kue',chips:['Cara menyimpan','Manfaat pepaya']},
+ {k:['pilih','memilih','beli','pasar','belanja'],a:'Tips memilih pepaya:\n• Pilih yang bentuknya utuh, tanpa bercak hitam besar atau retak\n• Kulit sudah mulai kuning jika ingin dimakan 1–2 hari lagi\n• Pilih yang berat untuk ukurannya, biasanya lebih berair\n• Cium aroma di pangkal buah',chips:['Ciri pepaya matang','Cara menyimpan']},
+ {k:['getah','biji','racun','beracun','aman'],a:'Getah pepaya mentah bisa menyebabkan gatal pada kulit sensitif, jadi cuci tangan setelah memegangnya. Biji pepaya dapat dimakan dalam jumlah kecil (rasanya pedas seperti lada), tapi tidak perlu dikonsumsi banyak.',chips:['Aman untuk ibu hamil?','Manfaat pepaya']},
+ {k:['hamil','bumil','menyusui'],a:'Pepaya matang umumnya aman dalam porsi wajar, tetapi pepaya mentah atau setengah matang sebaiknya dihindari saat hamil karena kandungan getahnya. Untuk kepastian, konsultasikan ke dokter atau bidan.',chips:['Ciri pepaya matang','Manfaat pepaya']},
+ {k:['diabetes','gula','kencing manis'],a:'Pepaya punya indeks glikemik sedang. Penderita diabetes biasanya boleh makan dalam porsi kecil, misalnya 1 potong sedang, tetapi sebaiknya konsultasi ke dokter atau ahli gizi.',chips:['Kalori untuk diet','Manfaat pepaya']},
+ {k:['jenis','varietas','california','bangkok','thailand','jawa','calina'],a:'Jenis populer di Indonesia:\n• California (Calina): ukuran kecil-sedang, manis, daging tebal\n• Bangkok: ukuran besar, tekstur agak padat\n• Jawa: sering dimasak sebagai sayur saat masih muda',chips:['Tips memilih','Ide resep']},
+ {k:['potong','kupas','makan','membelah'],a:'Cara memotong: belah dua memanjang, keluarkan biji dengan sendok, lalu kerok daging buah atau iris dan kupas kulitnya. Peras sedikit jeruk nipis agar rasanya lebih segar.',chips:['Cara menyimpan','Ide resep']},
+ {k:['pencernaan','sembelit','bab','papain','lambung','perut'],a:'Enzim papain dan serat pepaya membantu melancarkan pencernaan dan meredakan sembelit. Makan 1 porsi pepaya matang beserta cukup minum air putih.',chips:['Manfaat pepaya','Kalori untuk diet']},
+ {k:['cara pakai','website','aplikasi','fitur','akurat','akurasi'],a:'Cara pakai: klik ikon kamera (📷) di chat ini atau unggah foto di panel utama. Website membaca proporsi warna hijau, kuning, oranye, dan cokelat pada kulit buah.',chips:['Ciri pepaya matang','Tips memilih']},
+ {k:['panen','kapan dipanen','waktu panen','petik pepaya','umur panen'],a:'Waktu panen pepaya disesuaikan dengan tujuan:\n• Untuk dijual jarak jauh: petik saat mulai muncul semburat kuning (mengkal)\n• Untuk konsumsi langsung: tunggu hingga 50–75% kulit berwarna kuning-oranye\n• Panen pagi atau sore hari agar buah tidak terlalu panas.',chips:['Ciri pepaya matang','Cara mematangkan','Tips memilih']},
+ {k:['tanam','menanam','bibit','pupuk','siram','pohon pepaya','perawatan'],a:'Perawatan dasar pohon pepaya:\n• Butuh sinar matahari penuh dan tanah yang tidak tergenang air\n• Siram secukupnya saat musim kemarau, hindari air menggenang di akar\n• Beri pupuk organik/kompos secara berkala dan pangkas daun tua yang menguning.',chips:['Waktu panen pepaya','Hama pepaya']},
+ {k:['hama','kutu putih','tungau','bercak hitam','penyakit','daun keriting'],a:'Masalah umum pada tanaman/buah pepaya:\n• Kutu putih atau tungau: semprotkan larutan sabun cuci piring encer atau pestisida nabati pada sore hari\n• Bercak hitam/antraknosa: pangkas bagian yang terinfeksi dan jaga sirkulasi udara agar tidak terlalu lembap.',chips:['Perawatan pohon pepaya','Ciri pepaya busuk']},
+ {k:['empuk','mengempukkan','daging','sapi','kambing','ayam','alot'],a:'Pepaya muda dan daun pepaya mengandung enzim papain yang membantu melunakkan serat daging:\n• Haluskan pepaya muda atau remas daun pepaya, lalu balurkan ke daging selama 15–30 menit\n• Jangan terlalu lama (terutama daging tipis) agar tekstur daging tidak hancur.',chips:['Ide resep','Manfaat pepaya']},
+ {k:['pagi','sarapan','perut kosong','malam','sebelum tidur'],a:'Pepaya matang umumnya boleh dikonsumsi pagi hari atau sebagai camilan sore:\n• Makan dalam porsi wajar dan imbangi dengan air putih\n• Jika punya lambung sensitif atau asam lambung mudah naik, mulai dari porsi kecil dan amati respons tubuh.',chips:['Manfaat pencernaan','Kalori untuk diet']},
+ {k:['warna feses','bab oranye','bab merah','feses','kotoran'],a:'Mengonsumsi pepaya matang atau wortel dalam jumlah cukup banyak bisa membuat warna feses tampak sedikit lebih oranye atau kekuningan karena pigmen karotenoid alami.\n\nJika disertai nyeri perut hebat, demam, atau feses hitam/berdarah, segera periksa ke dokter.',chips:['Manfaat pencernaan','Manfaat pepaya']},
+ {k:['tidak merata','sebelah kuning','ujung kuning','memar','jatuh'],a:'Pepaya sering kali mulai menguning dari bagian bawah/pangkal terlebih dahulu:\n• Jika masih mengkal, diamkan di suhu ruang agar kematangan merata\n• Bagian yang memar atau tertekan bisa lebih cepat lembek—segera potong dan cek bagian dalamnya sebelum dimakan.',chips:['Cara mematangkan','Ciri pepaya busuk']},
+ {k:['akurasi','salah deteksi','kurang tepat','cahaya','gelap','background'],a:'Deteksi di PepayaCheck menganalisis proporsi warna kulit pada foto:\n• Gunakan pencahayaan terang dan merata\n• Arahkan kamera ke bagian kulit pepaya dengan latar belakang yang tidak terlalu ramai\n• Hasil ini berupa perkiraan, jadi tetap cek tekstur dan aroma buah secara langsung.',chips:['Ciri pepaya matang','Tips memilih']},
  {k:['hasil','deteksi','terakhir','tadi'],dyn:true},
- {k:['halo','hai','hi','hallo','pagi','siang','sore','malam','hey'],a:'Halo! Saya asisten PepayaCheck. Tanyakan soal ciri matang, penyimpanan, manfaat, atau resep pepaya ya.'},
- {k:['terima kasih','makasih','thanks','thx','terimakasih'],a:'Sama-sama! Kalau ada pertanyaan lain soal pepaya, tanya saja.'}
+ {k:['halo','hai','hi','hallo','pagi','siang','sore','malam','hey'],a:'Halo! Saya asisten PepayaCheck. Kamu bisa kirim foto pepaya langsung ke chat ini atau tanya soal kematangan, penyimpanan, dan resep.',chips:['Ciri pepaya matang','Cara mematangkan','Ide resep','Tips memilih']},
+ {k:['terima kasih','makasih','thanks','thx','terimakasih'],a:'Sama-sama! Kalau ada foto pepaya lain yang mau dicek, kirim saja ke sini ya.',chips:['Ciri pepaya matang','Ide resep']}
 ];
-const CHIPS=['Ciri pepaya matang','Cara mematangkan','Cara menyimpan','Manfaat pepaya','Ide resep','Tips memilih'];
+
+const DEFAULT_CHIPS=['Ciri pepaya matang','Cara mematangkan','Cara menyimpan','Manfaat pepaya','Ide resep','Tips memilih'];
+const STORAGE_KEY='pepayacheck_chat_v2';
+let chatHistory=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+
+function nowTime(){
+  return new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+}
 function norm(s){return s.toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
+
 function reply(q){
   const t=norm(q),w=t.split(' ');let best=null,bs=0;
   for(const e of KB){let s=0;for(const k of e.k){
     if(k.includes(' '))s+=t.includes(k)?2:0;else if(k.length<4)s+=w.includes(k)?1:0;else s+=w.some(x=>x.startsWith(k))?1:0}
     if(s>bs){bs=s;best=e}}
-  if(!best)return'Maaf, saya belum paham pertanyaan itu. Coba tanyakan soal ciri matang, cara mematangkan, penyimpanan, manfaat, resep, atau tips memilih pepaya.';
-  if(best.dyn){if(!lastStage)return'Belum ada hasil deteksi. Unggah foto pepaya lalu klik Deteksi sekarang.';const s=ST[lastStage];return'Hasil terakhir: '+s.n+'.\n'+s.d+'\nSaran: '+s.t.join(' ')}
-  return best.a;
+  if(!best)return{text:'Maaf, saya belum paham pertanyaan itu. Coba kirim foto pepayanya lewat ikon 📷 di bawah, atau tanyakan soal ciri matang, penyimpanan, dan resep.',chips:DEFAULT_CHIPS};
+  if(best.dyn){
+    if(!lastStage)return{text:'Belum ada hasil deteksi. Kirim foto pepaya lewat ikon 📷 di bawah atau klik Deteksi sekarang.',chips:DEFAULT_CHIPS};
+    const s=ST[lastStage];
+    return{text:'Hasil terakhir: '+s.n+'.\n'+s.d+'\nSaran: '+s.t.join(' '),chips:s.chips};
+  }
+  return{text:best.a,chips:best.chips||DEFAULT_CHIPS};
 }
+
 const log=$('log');
-function add(text,who){const d=document.createElement('div');d.className='m '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
-function botSay(text){add(text,'bot')}
-function ask(q){
-  if(!q.trim())return;add(q,'me');
-  const t=document.createElement('div');t.className='m bot';t.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';log.appendChild(t);log.scrollTop=log.scrollHeight;
-  setTimeout(()=>{t.remove();botSay(reply(q))},550);
+function renderChips(list){
+  $('chips').innerHTML=(list||DEFAULT_CHIPS).map(c=>`<button class="chip" type="button">${c}</button>`).join('');
 }
-$('chips').innerHTML=CHIPS.map(c=>`<button class="chip" type="button">${c}</button>`).join('');
+
+function saveMsg(item){
+  chatHistory.push(item);
+  if(chatHistory.length>40)chatHistory=chatHistory.slice(-40);
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(chatHistory))}catch(e){}
+}
+
+function renderMsg(item){
+  const d=document.createElement('div');
+  d.className='m '+item.who;
+  if(item.img){
+    const im=document.createElement('img');
+    im.src=item.img;
+    im.className='chat-img';
+    im.alt='Foto pepaya di chat';
+    d.appendChild(im);
+  }
+  if(item.badge){
+    const b=document.createElement('div');
+    b.className='chat-badge';
+    b.style.background=item.badgeColor||'var(--orange)';
+    b.textContent=item.badge;
+    d.appendChild(b);
+  }
+  if(item.text){
+    const span=document.createElement('div');
+    span.textContent=item.text;
+    d.appendChild(span);
+  }
+  const ts=document.createElement('span');
+  ts.className='ts';
+  ts.textContent=item.ts||nowTime();
+  d.appendChild(ts);
+  log.appendChild(d);
+  log.scrollTop=log.scrollHeight;
+  return d;
+}
+
+function add(text,who,extra={}){
+  const item={text,who,ts:nowTime(),...extra};
+  renderMsg(item);
+  saveMsg(item);
+}
+
+function botSay(text,extra=null,nextChips=null){
+  add(text,'bot',extra||{});
+  if(nextChips)renderChips(nextChips);
+}
+
+function ask(q){
+  if(!q.trim())return;
+  add(q,'me');
+  const t=document.createElement('div');
+  t.className='m bot';
+  t.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  log.appendChild(t);
+  log.scrollTop=log.scrollHeight;
+  setTimeout(()=>{
+    t.remove();
+    const res=reply(q);
+    botSay(res.text,null,res.chips);
+  },500);
+}
+
+/* Fitur 1: Kirim & Deteksi Foto Langsung di Chat */
+$('chatImgBtn').addEventListener('click',()=>$('chatFile').click());
+$('chatFile').addEventListener('change',e=>{
+  const f=e.target.files[0];
+  if(!f)return;
+  e.target.value='';
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{
+      // Kompres thumbnail kecil agar hemat storage & ringan
+      const c=document.createElement('canvas');
+      const scale=Math.min(1,360/img.width);
+      c.width=Math.round(img.width*scale);
+      c.height=Math.round(img.height*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const dataUrl=c.toDataURL('image/jpeg',.82);
+
+      add('Cek kematangan foto ini dong','me',{img:dataUrl});
+      const t=document.createElement('div');
+      t.className='m bot';
+      t.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+      log.appendChild(t);
+      log.scrollTop=log.scrollHeight;
+
+      setTimeout(()=>{
+        t.remove();
+        const r=analyze(img);
+        if(!r){
+          botSay('Hmm, warna pepayanya kurang terbaca. Coba foto lebih dekat di tempat terang dengan latar polos ya.',null,DEFAULT_CHIPS);
+          return;
+        }
+        const k=cls(r),s=ST[k];
+        lastStage=k;
+        const pct=`Hijau ${Math.round(r.g*100)}% • Kuning ${Math.round(r.y*100)}% • Oranye ${Math.round(r.o*100)}%`;
+        botSay(
+          `${s.d}\n\n📊 Komposisi: ${pct}\n💡 Saran: ${s.t.join(' ')}`,
+          {badge:'Status: '+s.n,badgeColor:s.c},
+          s.chips
+        );
+      },650);
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(f);
+});
+
+/* Fitur 3: Voice Input (Web Speech API) */
+const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRec){
+  const rec=new SpeechRec();
+  rec.lang='id-ID';
+  rec.interimResults=false;
+  $('micBtn').addEventListener('click',()=>{
+    if($('micBtn').classList.contains('recording')){rec.stop();return}
+    try{rec.start();$('micBtn').classList.add('recording');$('msg').placeholder='Mendengarkan...'}catch(e){}
+  });
+  rec.onresult=e=>{
+    const transcript=e.results[0][0].transcript;
+    $('msg').value=transcript;
+    ask(transcript);
+    $('msg').value='';
+  };
+  rec.onend=()=>{$('micBtn').classList.remove('recording');$('msg').placeholder='Tulis atau kirim foto…'};
+  rec.onerror=()=>{$('micBtn').classList.remove('recording');$('msg').placeholder='Tulis atau kirim foto…'};
+}else{
+  $('micBtn').style.display='none';
+}
+
+/* Fitur 2: Hapus Riwayat Chat */
+$('clearChat').addEventListener('click',()=>{
+  chatHistory=[];
+  localStorage.removeItem(STORAGE_KEY);
+  log.innerHTML='';
+  botSay('Riwayat chat dibersihkan. Silakan kirim foto pepaya atau tanya apa saja!',null,DEFAULT_CHIPS);
+});
+
 $('chips').addEventListener('click',e=>{if(e.target.classList.contains('chip'))ask(e.target.textContent)});
 $('cf').addEventListener('submit',e=>{e.preventDefault();const v=$('msg').value;$('msg').value='';ask(v)});
-function openChat(){$('chat').classList.remove('hidden');$('dot').classList.add('hidden');$('msg').focus()}
+function openChat(){$('chat').classList.remove('hidden');$('dot').classList.add('hidden');$('msg').focus();log.scrollTop=log.scrollHeight}
 $('fab').addEventListener('click',()=>$('chat').classList.contains('hidden')?openChat():$('chat').classList.add('hidden'));
 $('closeChat').addEventListener('click',()=>$('chat').classList.add('hidden'));
 $('heroChat').addEventListener('click',openChat);
 $('askBtn').addEventListener('click',()=>{openChat();ask('Hasil deteksi terakhir')});
+
+/* Inisialisasi Riwayat Chat */
 $('chat').classList.add('hidden');
-botSay('Halo! Saya asisten PepayaCheck. Pilih topik di bawah atau tulis pertanyaanmu.');
+renderChips(DEFAULT_CHIPS);
+if(chatHistory.length){
+  chatHistory.forEach(renderMsg);
+}else{
+  botSay('Halo! Saya asisten PepayaCheck. Kamu bisa bertanya lewat teks, suara (🎤), atau kirim foto pepaya langsung lewat ikon 📷 di bawah.',null,DEFAULT_CHIPS);
+}
 </script>
 </body>
-</html> 
+</html>

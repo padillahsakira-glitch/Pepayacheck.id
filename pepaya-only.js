@@ -8,13 +8,13 @@
   ];
   const LAIN = [
     'a photo of a mango', 'a photo of bananas', 'a photo of an orange',
-    'a photo of a melon', 'a photo of a pineapple', 'a photo of an avocado',
+    'a photo of a melon', 'a photo of a watermelon', 'a photo of a pineapple', 'a photo of an avocado',
     'a photo of a pumpkin or squash', 'a photo of an apple or pear',
     'a photo of leaves or a plant', 'a photo of a person',
     'a photo of an animal', 'a photo of an object, food, or room'
   ];
   const AMBANG = 0.5; // naikkan jika buah lain lolos, turunkan jika pepaya ditolak
-  const PESAN_TOLAK = 'Foto ini tidak dikenali sebagai pepaya. Gunakan foto satu buah pepaya utuh dengan cahaya terang.';
+  const PESAN_TOLAK = 'Tidak bisa dideteksi: foto ini bukan buah pepaya. Gunakan foto satu buah pepaya utuh dengan cahaya terang.';
   const PESAN_GAGAL = 'Pemeriksa pepaya belum bisa dimuat. Periksa koneksi internet, lalu coba lagi.';
 
   let modelPromise;
@@ -62,7 +62,7 @@
       if (preview.src !== foto) return; // foto sudah diganti
       tombol.disabled = false;
       if (ok) { lolos = true; tombol.click(); }
-      else tampilTolak('Bukan pepaya', PESAN_TOLAK);
+      else tampilTolak('Tidak bisa dideteksi', PESAN_TOLAK);
     } catch (err) {
       console.error(err);
       tampilTolak('Pemeriksaan gagal', PESAN_GAGAL);
